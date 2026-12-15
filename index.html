@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>Uhlopriečka</title>
+<meta name="description" content="Kalkulačka uhlopriečok pre obdĺžnik, štvorec, trojuholník, šesťuholník, kocku a kváder.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Uhlopriečka">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header class="top">
+    <h1>Uhlopriečka</h1>
+    <div class="seg" id="units" role="group" aria-label="Jednotka"></div>
+  </header>
+  <nav class="shapes" id="shapes" aria-label="Typ objektu"></nav>
+  <section class="card draw"><svg id="drawing" viewBox="0 0 360 250" width="100%"></svg></section>
+  <section class="card display">
+    <div class="dtop"><span id="dname"></span><span id="dunit"></span></div>
+    <div class="dval" id="dval">0</div>
+    <div class="derr" id="derr"></div>
+  </section>
+  <section class="chips" id="chips"></section>
+  <section class="keypad" id="keypad"></section>
+  <section class="card stats" id="stats"></section>
+  <p class="hint" id="hint"></p>
+</div>
+<script src="calc.js"><\/script>
+<script src="app.js"><\/script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+:root{
+  color-scheme: light dark;
+  --bg:#ffffff; --subtle:#f2f2f7; --fill:rgba(118,118,128,.12); --elevated:#ffffff;
+  --text:#000000; --text2:rgba(60,60,67,.6); --text3:rgba(60,60,67,.3);
+  --border:rgba(60,60,67,.14); --acc:#007aff; --on-acc:#ffffff;
+  --primary:#1c1c1e; --on-primary:#ffffff; --danger:#ff3b30; --warning:#ff9500;
+  --face1:rgba(118,118,128,.12); --face2:rgba(118,118,128,.22);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#000000; --subtle:#1c1c1e; --fill:rgba(118,118,128,.24); --elevated:#636366;
+    --text:#ffffff; --text2:rgba(235,235,245,.6); --text3:rgba(235,235,245,.3);
+    --border:rgba(84,84,88,.6); --acc:#0a84ff; --on-acc:#ffffff;
+    --primary:#f2f2f7; --on-primary:#000000; --danger:#ff453a; --warning:#ff9f0a;
+    --face1:rgba(118,118,128,.2); --face2:rgba(118,118,128,.34);
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;
+  -webkit-text-size-adjust:100%;touch-action:manipulation;overscroll-behavior-y:none}
+body{min-height:100vh;min-height:100dvh}
+#app{max-width:460px;margin:0 auto;display:flex;flex-direction:column;gap:16px;
+  padding:calc(env(safe-area-inset-top) + 16px) calc(env(safe-area-inset-right) + 16px)
+  calc(env(safe-area-inset-bottom) + 32px) calc(env(safe-area-inset-left) + 16px)}
+button{font-family:inherit;border:none;cursor:pointer;color:var(--text);touch-action:manipulation;
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.top{display:flex;align-items:baseline;justify-content:space-between;padding:0 4px}
+h1{margin:0;font-size:30px;font-weight:700;letter-spacing:-.02em}
+.seg{display:flex;background:var(--fill);border-radius:10px;padding:2px}
+.seg button{background:transparent;border-radius:8px;padding:5px 12px;font-size:13px;font-weight:500}
+.seg button.on{background:var(--elevated);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.shapes{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.shapes button{border-radius:16px;padding:10px 2px 8px;display:flex;flex-direction:column;align-items:center;gap:5px;
+  background:var(--subtle);font-size:10.5px;font-weight:500;transition:background .15s}
+.shapes button svg{display:block;width:22px;height:22px}
+.shapes button.on{background:var(--primary);color:var(--on-primary)}
+.card{background:var(--subtle);border-radius:24px}
+.draw{padding:8px 4px}
+.draw svg{display:block;-webkit-user-select:none;user-select:none}
+.draw text{font-family:inherit;font-size:15px;font-weight:600;text-anchor:middle;cursor:pointer;-webkit-user-select:none;user-select:none}
+.display{border-radius:20px;padding:12px 18px;text-align:right}
+.dtop{font-size:13px;color:var(--text2);display:flex;justify-content:space-between}
+.dval{font-size:44px;font-weight:500;letter-spacing:-.02em;line-height:1.15;min-height:52px;font-variant-numeric:tabular-nums;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dval.calc{color:var(--acc)}
+.derr{font-size:13px;color:var(--warning);min-height:0}
+.chips{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.chips .chip{border-radius:999px;padding:9px 14px;font-size:15px;font-weight:600;background:var(--subtle);display:flex;gap:6px;align-items:baseline}
+.chips .chip span{font-weight:400;font-size:13px;opacity:.85}
+.chips .chip.on{background:var(--acc);color:var(--on-acc)}
+.chips .sp{flex:1}
+.chips .ac{border-radius:999px;padding:9px 16px;font-size:15px;font-weight:600;background:var(--subtle);color:var(--danger)}
+.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.keypad button{height:60px;border-radius:18px;font-size:26px;font-weight:400;background:var(--subtle);
+  display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums;transition:background .1s}
+.keypad button:active{background:var(--fill)}
+.keypad svg{width:26px;height:26px;fill:none;stroke:var(--text);stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+.stats{border-radius:20px;overflow:hidden}
+.stats:empty{display:none}
+.stats div{display:flex;padding:13px 18px;font-size:15px}
+.stats div+div{border-top:1px solid var(--border)}
+.stats span:first-child{flex:1}
+.stats span:last-child{color:var(--text2);font-variant-numeric:tabular-nums}
+.hint{margin:0;font-size:13px;color:var(--text3);text-align:center}
