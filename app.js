@@ -1,5 +1,6 @@
 (function () {
   "use strict";
+  try {
   var C = window.Calc, DEFS = C.DEFS, ORDER = C.ORDER, g = C.g;
   var $ = function (id) { return document.getElementById(id); };
 
@@ -184,6 +185,11 @@
   render();
 
   if ("serviceWorker" in navigator) {
-    window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
+    var reg0 = function () { navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(function (reg) { try { reg.update(); } catch (e) {} }).catch(function () {}); };
+    if (document.readyState === "complete") reg0(); else window.addEventListener("load", reg0);
+  }
+  } catch (err) {
+    if (window.__showErr) window.__showErr("Chyba: " + (err && err.message ? err.message : err));
+    else document.title = "Chyba: " + err;
   }
 })();
