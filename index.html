@@ -15,7 +15,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <div id="app">
@@ -35,7 +35,37 @@
   <section class="card stats" id="stats"></section>
   <p class="hint" id="hint"></p>
 </div>
-<script src="calc.js"></script>
-<script src="app.js"></script>
+<script>
+/* Diagnostika + samoopravný mechanizmus: chyby ukáže na obrazovke, a ak sa appka do ~1,5 s nevykreslí,
+   zruší service workery a cache a stránku raz znova načíta s novou URL. */
+(function () {
+  function show(msg) {
+    try {
+      var el = document.getElementById("errbox");
+      if (!el) { el = document.createElement("div"); el.id = "errbox"; document.body.appendChild(el); }
+      el.textContent = msg;
+    } catch (e) {}
+  }
+  window.__showErr = show;
+  window.addEventListener("error", function (e) { show("Chyba: " + (e && e.message ? e.message : "načítanie skriptu zlyhalo")); }, true);
+  window.addEventListener("unhandledrejection", function (e) { show("Chyba: " + (e && e.reason && e.reason.message ? e.reason.message : e.reason)); });
+  setTimeout(function () {
+    var s = document.getElementById("shapes");
+    if (s && s.children.length) return;
+    var tried = false;
+    try { tried = sessionStorage.getItem("uhl-recover") === "1"; } catch (e) {}
+    if (tried) { show("Appka sa nenačítala. Skús zavrieť a znova otvoriť stránku."); return; }
+    try { sessionStorage.setItem("uhl-recover", "1"); } catch (e) {}
+    var jobs = [];
+    try { if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) jobs.push(navigator.serviceWorker.getRegistrations().then(function (rs) { return Promise.all(rs.map(function (r) { return r.unregister(); })); })); } catch (e) {}
+    try { if (window.caches) jobs.push(caches.keys().then(function (ks) { return Promise.all(ks.map(function (k) { return caches.delete(k); })); })); } catch (e) {}
+    var go = function () { location.replace(location.pathname + "?r=" + Date.now()); };
+    Promise.all(jobs).then(go, go);
+    setTimeout(go, 1500);
+  }, 1500);
+})();
+</script>
+<script src="calc.js?v=3"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>
